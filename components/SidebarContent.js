@@ -1,0 +1,46 @@
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import site, { nav, socials } from '@/site.config';
+import Nav from './Nav';
+
+export default function SidebarContent() {
+  return (
+    <div className="flex flex-col">
+      <div className="flex flex-col items-center px-2 text-center">
+        <img
+          src={site.avatar}
+          alt={site.name}
+          width={84}
+          height={84}
+          className="size-[84px] rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,0.18)] ring-[3px] ring-white/80 dark:ring-white/15"
+        />
+        <p className="mt-3.5 text-[17px] font-semibold tracking-[-0.022em] text-ink">{site.name}</p>
+        <p className="mt-0.5 text-[13px] leading-snug text-faint">{site.title}</p>
+        <p className="mt-1 flex items-center gap-1 text-[12px] text-faint">
+          <MapPin className="size-3" strokeWidth={2} />
+          {site.location}
+        </p>
+      </div>
+
+      <Nav items={nav} />
+
+      {socials.length > 0 && (
+        <div className="mt-6">
+          <p className="px-3 pb-1.5 text-[12px] font-semibold text-faint">Follow</p>
+          <ul className="space-y-0.5">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="nav-item group justify-between">
+                  <span>{s.label}</span>
+                  <ArrowUpRight
+                    className="size-4 opacity-50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                    strokeWidth={1.75}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
