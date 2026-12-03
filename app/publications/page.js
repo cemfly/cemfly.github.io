@@ -10,8 +10,8 @@ export default function Publications() {
     <>
       <PageHeader title="Publications" />
       {publications.length === 0 ? (
-        <EmptyState icon={FlaskConical} title="Still in the chemical bath.">
-          Good films grow ion by ion, and so do papers. Until the first one comes out, see what I&apos;m working on in{' '}
+        <EmptyState icon={FlaskConical} title="No publications yet.">
+          See what I&apos;m working on in{' '}
           <Link href="/projects/" className="link">
             Projects
           </Link>

@@ -25,7 +25,7 @@ const site = {
   ],
 
   background: {
-    particles: true, // drifting dots and lines
+    contours: true, // slowly moving topographic lines
     orbs: true, // soft moving light behind the glass
   },
 

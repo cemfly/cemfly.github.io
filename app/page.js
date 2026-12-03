@@ -35,9 +35,7 @@ export default function Home() {
         {posts.length > 0 ? (
           <PostList posts={posts} base="/notebook/" />
         ) : (
-          <EmptyState icon={NotebookPen} title="First notes are on the way.">
-            Notes from the lab bench, the workshop and the mountains.
-          </EmptyState>
+          <EmptyState icon={NotebookPen} title="No notes yet." />
         )}
       </section>
     </>

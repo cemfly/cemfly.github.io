@@ -10,7 +10,7 @@ export default function Hobbies() {
     <>
       <PageHeader title="Hobbies" />
       {hobbies.empty ? (
-        <EmptyState icon={Mountain} title="Coming soon." />
+        <EmptyState icon={Mountain} title="Nothing here yet." />
       ) : (
         <Sheet>
           <Markdown html={hobbies.html} />

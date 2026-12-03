@@ -9,7 +9,7 @@ export default function Milestones() {
     <>
       <PageHeader title="Milestones" />
       {milestones.length === 0 ? (
-        <EmptyState icon={Signpost} title="Timeline coming soon." />
+        <EmptyState icon={Signpost} title="No milestones yet." />
       ) : (
         <Sheet>
           <ol className="ml-1.5 border-l border-line">

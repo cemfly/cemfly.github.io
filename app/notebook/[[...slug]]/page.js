@@ -35,8 +35,8 @@ export default async function NotebookPage({ params }) {
     <>
       <PageHeader title={TITLE} />
       {posts.length === 0 ? (
-        <EmptyState icon={NotebookPen} title="First notes are on the way.">
-          Notes from the lab bench, the workshop and the mountains.
+        <EmptyState icon={NotebookPen} title="No notes yet.">
+          I&apos;m working on this page.
         </EmptyState>
       ) : (
         <PostList posts={posts} base={`/${COLLECTION}/`} />

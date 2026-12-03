@@ -7,6 +7,7 @@ Next.js (static export) + Tailwind CSS, published to GitHub Pages by GitHub Acti
 | What | File |
 | --- | --- |
 | Name, e-mail, social links, background | `site.config.js` |
+| Background colours (light / dark) | `--contour-*` in `app/globals.css` |
 | Home intro | `content/home.md` |
 | About me | `content/about.md` |
 | Hobbies | `content/hobbies.md` |
@@ -31,6 +32,7 @@ git push
 ```
 
 GitHub rebuilds the site in about a minute (see the repo's **Actions** tab).
+The workflow lives in `.github/workflows/deploy.yml`. First time only: repo → **Settings → Pages → Source** → **GitHub Actions**.
 
 ## Preview locally (optional, needs Node.js 20+)
 

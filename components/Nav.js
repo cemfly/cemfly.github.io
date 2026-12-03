@@ -32,7 +32,7 @@ export default function Nav({ items }) {
   const pathname = clean(usePathname());
 
   return (
-    <nav className="mt-7" aria-label="Main">
+    <nav className="mt-6" aria-label="Main">
       <ul className="space-y-0.5">
         {items.map((item) => {
           const href = clean(item.href);

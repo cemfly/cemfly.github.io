@@ -50,7 +50,7 @@ export default function MobileMenu({ children }) {
                 open ? 'translate-x-0' : '-translate-x-[110%]'
               }`}
             >
-              <div className="h-full overflow-y-auto px-3.5 py-7">
+              <div className="no-scrollbar h-full overflow-y-auto px-3.5 py-7">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}

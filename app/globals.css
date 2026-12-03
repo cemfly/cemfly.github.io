@@ -30,12 +30,11 @@
   --pill: rgba(255, 255, 255, 0.8);
   --pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(15, 23, 42, 0.08);
 
-  /* background: drifting particles + soft light */
-  --dot: 71, 85, 105;
-  --glow: 0, 113, 227;
-  --link-line: 0, 113, 227;
-  --dot-alpha: 0.55;
-  --line-alpha: 0.16;
+  /* background: contour lines (r, g, b) + soft light */
+  --contour-1: 0, 113, 227;
+  --contour-2: 88, 86, 214;
+  --contour-3: 175, 82, 222;
+  --contour-alpha: 0.2;
   --orb-1: rgba(0, 113, 227, 0.2);
   --orb-2: rgba(129, 140, 248, 0.22);
   --orb-3: rgba(244, 114, 182, 0.12);
@@ -68,11 +67,10 @@
   --pill: rgba(255, 255, 255, 0.13);
   --pill-shadow: 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 16px rgba(0, 0, 0, 0.4);
 
-  --dot: 255, 255, 255;
-  --glow: 99, 102, 241;
-  --link-line: 99, 102, 241;
-  --dot-alpha: 0.9;
-  --line-alpha: 0.24;
+  --contour-1: 10, 132, 255;
+  --contour-2: 94, 92, 230;
+  --contour-3: 191, 90, 242;
+  --contour-alpha: 0.22;
   --orb-1: rgba(99, 102, 241, 0.2);
   --orb-2: rgba(37, 99, 235, 0.13);
   --orb-3: rgba(168, 85, 247, 0.1);
@@ -162,6 +160,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .orb {
     animation: none;
+  }
+}
+
+/* the sidebar can still scroll on short screens, just without the bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -296,6 +302,14 @@ body {
   }
   .dark .link:hover {
     text-decoration-color: #ffffff;
+  }
+
+  /* text filled with the same colours as the background lines */
+  .text-contour {
+    background: linear-gradient(135deg, rgb(var(--contour-1)), rgb(var(--contour-2)) 50%, rgb(var(--contour-3)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .section-title {

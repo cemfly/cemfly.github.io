@@ -9,9 +9,9 @@ export default function SidebarContent() {
         <img
           src={site.avatar}
           alt={site.name}
-          width={84}
-          height={84}
-          className="size-[84px] rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,0.18)] ring-[3px] ring-white/80 dark:ring-white/15"
+          width={108}
+          height={108}
+          className="size-[108px] rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,0.18)] ring-[3px] ring-white/80 dark:ring-white/15"
         />
         <p className="mt-3.5 text-[17px] font-semibold tracking-[-0.022em] text-ink">{site.name}</p>
         <p className="mt-0.5 text-[13px] leading-snug text-faint">{site.title}</p>

@@ -8,7 +8,7 @@ export const projects = [
     tag: 'Research · ATÜ',
     period: 'Sep 2025 – present',
     description:
-      'Na-, K- and Ca-doped CdS thin films grown by chemical bath deposition and characterized with XRD, UV-Vis and electrical measurements. Along the way I built a temperature-control protocol for the bath and an XRD analysis pipeline: smoothing, sample-displacement correction and peak-significance testing.',
+      'Na-, K- and Ca-doped CdS thin films grown by chemical bath deposition and characterized with XRD, UV-Vis and electrical measurements. I also built a temperature-control protocol for the bath and an XRD analysis pipeline (smoothing, sample-displacement correction, peak-significance testing).',
     links: [],
   },
   {
@@ -16,7 +16,7 @@ export const projects = [
     tag: 'Personal project',
     period: '2024 – present',
     description:
-      'A portable, modular drone-detection system with an augmented-reality helmet-mounted display, built around an embedded machine-vision pipeline. Presented to my project advisors at the ATÜ Faculty of Engineering.',
+      'A portable, modular drone detector with an AR helmet display, running machine vision on embedded hardware. Presented to my advisors at the ATÜ Faculty of Engineering.',
     links: [],
   },
   {
@@ -24,14 +24,14 @@ export const projects = [
     tag: 'Software studio',
     period: '2025 – present',
     description:
-      'My independent software venture for mobile and web products. The main focus right now is Rafla, a mobile app that compares supermarket prices, along with a few digital card games.',
+      'My software studio for mobile and web apps. Right now: Rafla, an app that compares supermarket prices, and a few digital card games.',
     links: [{ label: 'thequantis.com', href: 'https://thequantis.com/site/' }],
   },
   {
     title: 'BUD',
     tag: 'Software',
     description:
-      'A NotebookLM-style research assistant that answers questions from your own papers and notes using retrieval-augmented generation.',
+      'A NotebookLM-style research assistant that answers questions from your own papers and notes, using RAG.',
     links: [],
   },
   {

@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh font-sans text-body antialiased">
-        <Background particles={site.background?.particles} orbs={site.background?.orbs} />
+        <Background contours={site.background?.contours} orbs={site.background?.orbs} />
         <div className="relative z-10">
           <Sidebar />
           <TopBar />

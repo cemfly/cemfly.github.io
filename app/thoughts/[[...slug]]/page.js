@@ -34,7 +34,9 @@ export default async function ThoughtsPage({ params }) {
     <>
       <PageHeader title={TITLE} />
       {posts.length === 0 ? (
-        <EmptyState icon={MessageCircle} title="No thoughts yet." />
+        <EmptyState icon={MessageCircle} title="No thoughts yet.">
+          I&apos;m working on this page.
+        </EmptyState>
       ) : (
         <PostList posts={posts} base={`/${COLLECTION}/`} />
       )}

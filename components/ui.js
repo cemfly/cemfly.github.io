@@ -19,9 +19,17 @@ export function Markdown({ html, className = '' }) {
   return <div className={`md ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+// Shown while a section has no content yet. Disappears on its own once there is some.
 export function EmptyState({ icon: Icon, title, children }) {
   return (
-    <Sheet className="flex flex-col items-center py-14 text-center md:py-16">
+    <Sheet className="flex flex-col items-center py-12 text-center md:py-14">
+      <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-[var(--pill)] px-3 py-1 text-[12px] font-medium text-body shadow-[inset_0_1px_0_var(--glass-hi),var(--pill-shadow)]">
+        <span className="relative flex size-2">
+          <span className="absolute inset-0 rounded-full bg-[#ff9f0a] opacity-70 motion-safe:animate-ping" />
+          <span className="relative size-2 rounded-full bg-[#ff9f0a]" />
+        </span>
+        In progress
+      </span>
       {Icon && <Icon className="size-10 text-faint" strokeWidth={1.4} />}
       <p className="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink">{title}</p>
       {children && <p className="mt-1.5 max-w-sm text-[15px] leading-[22px] text-faint">{children}</p>}
