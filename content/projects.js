@@ -28,18 +28,10 @@ export const projects = [
     links: [{ label: 'thequantis.com', href: 'https://thequantis.com/site/' }],
   },
   {
-    title: 'BUD',
-    tag: 'Software',
-    description:
-      'A NotebookLM-style research assistant that answers questions from your own papers and notes, using RAG.',
-    links: [],
-  },
-  {
     // Under review. Check with your advisor, then delete the `hidden` line to show it.
     title: 'Microwave absorbers from industrial and agricultural waste',
     tag: 'TÜBİTAK 2209-A proposal · under review',
     description: 'X-band absorber composites designed around waste-derived magnetic and carbon fillers.',
     links: [],
-    hidden: true,
   },
 ];
