@@ -27,13 +27,13 @@ export const milestones = [
     description: 'At the ATÜ Student Branch of the IEEE Robotics and Automation Society.',
   },
   {
-    date: '2024',
-    title: 'Started the UAV detection project',
-    description: 'A portable drone detector with an AR display.',
-  },
-  {
     date: '2023',
     title: 'Graduated from Anadolu High School',
     description: 'İskenderun, 98/100.',
   },
+  { 
+    date: '2005',
+    title: 'Hello World',
+    description: 'İskenderun,Hatay',
+  },    
 ];
