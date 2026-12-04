@@ -2,7 +2,7 @@
 # The "About me" page. Plain Markdown.
 ---
 
-I'm a second-year Materials Science and Engineering student at Adana Alparslan Türkeş University of Science and Technology (ATÜ). My research is on CdS thin films for self-powered photodetectors. I aim to deliver end-to-end engineering solutions by combining materials characterization with embedded systems, machine vision and rapid prototyping.
+I'm a third-year Materials Science and Engineering student at Adana Alparslan Türkeş University of Science and Technology (ATÜ). My research is on CdS thin films for self-powered photodetectors. I aim to deliver end-to-end engineering solutions by combining materials characterization with embedded systems, machine vision and rapid prototyping.
 
 ## Education
 
