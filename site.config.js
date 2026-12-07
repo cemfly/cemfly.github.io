@@ -1,17 +1,13 @@
 // Everything personal lives in this file. Edit it first.
+// Texts that change with the language (greeting, title, menu names...) are in content/ui.js.
 // Links still containing YOUR_... are hidden on the site and listed as a warning at build time.
 
 const site = {
   name: 'Mehmet Cem Asutay',
-  greeting: "Hello world! I'm Cem",
-  title: 'Materials Science & Engineering Student',
-  location: 'Adana, Türkiye',
 
   // Address of the live site (used for the sitemap and link previews).
-  // Change to 'https://cemasutay.com' once the domain is connected.
+  // Change to 'https://mehmetcemasutay.com' once the domain is connected.
   url: 'https://cemfly.github.io',
-  description:
-    'Materials Science and Engineering student at ATÜ working on CdS thin-film photodetectors, embedded systems and machine vision.',
 
   email: 'mehmetcemasutay@hotmail.com',
   avatar: '/avatar.jpg',
@@ -28,19 +24,20 @@ const site = {
     map: true, // contour map of Medetsiz behind the page (public/medetsiz.svg)
   },
 
-  credit: { label: 'Inspired by onur.dev', href: 'https://onur.dev' },
+  credit: { href: 'https://onur.dev' },
 };
 
 // Sidebar menu. Remove a line to hide a page from the menu.
+// `key` is the menu name in content/ui.js (nav section).
 export const nav = [
-  { href: '/', label: 'Home', icon: 'home' },
-  { href: '/about/', label: 'About me', icon: 'user' },
-  { href: '/milestones/', label: 'Milestones', icon: 'signpost' },
-  { href: '/notebook/', label: 'Notebook', icon: 'notebook' },
-  { href: '/thoughts/', label: 'Thoughts', icon: 'thoughts' },
-  { href: '/projects/', label: 'Projects', icon: 'code' },
-  { href: '/publications/', label: 'Publications', icon: 'book' },
-  { href: '/hobbies/', label: 'Hobbies', icon: 'mountain' },
+  { href: '/', key: 'home', icon: 'home' },
+  { href: '/about/', key: 'about', icon: 'user' },
+  { href: '/milestones/', key: 'milestones', icon: 'signpost' },
+  { href: '/notebook/', key: 'notebook', icon: 'notebook' },
+  { href: '/thoughts/', key: 'thoughts', icon: 'thoughts' },
+  { href: '/projects/', key: 'projects', icon: 'code' },
+  { href: '/publications/', key: 'publications', icon: 'book' },
+  { href: '/hobbies/', key: 'hobbies', icon: 'mountain' },
 ];
 
 export const socials = site.socials.filter((s) => s.href && !s.href.includes('YOUR_'));

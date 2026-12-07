@@ -3,26 +3,16 @@ import './globals.css';
 
 import site from '@/site.config';
 import Background from '@/components/Background';
-import Footer from '@/components/Footer';
-import Sidebar from '@/components/Sidebar';
-import TopBar from '@/components/TopBar';
+import { languages } from '@/lib/languages';
 
-// Sets light/dark before the first paint: saved choice, otherwise the system setting.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+// Runs before the first paint: light/dark from the saved choice or the system setting,
+// and <html lang> from the first part of the address (/tr/..., /de/...).
+const codes = JSON.stringify(languages.map((l) => l.code));
+const headScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;r.classList.toggle('dark',d);}catch(e){}var l=location.pathname.split('/')[1];if(${codes}.indexOf(l)>-1)r.lang=l;})();`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.name}` },
-  description: site.description,
-  openGraph: {
-    title: site.name,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    type: 'website',
-    images: [{ url: site.avatar }],
-  },
-  twitter: { card: 'summary' },
+  title: site.name,
 };
 
 export const viewport = {
@@ -32,22 +22,16 @@ export const viewport = {
   ],
 };
 
+// The page chrome (sidebar, top bar, footer) lives in app/[lang]/layout.js.
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body className="min-h-dvh font-sans text-body antialiased">
         <Background map={site.background?.map} />
-        <div className="relative z-10">
-          <Sidebar />
-          <TopBar />
-          <div className="flex min-h-dvh flex-col md:pl-[304px]">
-            <main className="mx-auto w-full max-w-[720px] flex-1 px-5 pt-[104px] md:px-10 md:pt-[13vh]">{children}</main>
-            <Footer />
-          </div>
-        </div>
+        {children}
       </body>
     </html>
   );

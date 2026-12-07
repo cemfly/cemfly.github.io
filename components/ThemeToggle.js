@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from 'lucide-react';
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ label }) {
   const toggle = () => {
     const root = document.documentElement;
     const dark = !root.classList.contains('dark');
@@ -13,7 +13,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button type="button" onClick={toggle} aria-label="Toggle dark mode" className="btn-secondary">
+    <button type="button" onClick={toggle} aria-label={label} className="btn-secondary">
       <Moon className="size-[18px] dark:hidden" strokeWidth={1.75} />
       <Sun className="hidden size-[18px] dark:block" strokeWidth={1.75} />
     </button>

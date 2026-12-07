@@ -1,15 +1,14 @@
-import Link from 'next/link';
+import site from '@/site.config';
+import NotFoundText from '@/components/NotFoundText';
 
-export const metadata = { title: 'Not found' };
+export const metadata = { title: `404 · ${site.name}` };
 
+// One 404 page for every language; the text switches to the visitor's language in the browser.
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center py-20 text-center md:py-24">
+    <main className="relative z-10 flex min-h-dvh flex-col items-center justify-center px-5 pb-16 text-center">
       <p className="text-[104px] font-semibold leading-none tracking-[-0.05em] text-ink md:text-[136px]">404</p>
-      <p className="mt-6 text-[17px]">This page isn&apos;t on the map.</p>
-      <Link href="/" className="btn-primary mt-8">
-        Back home
-      </Link>
-    </div>
+      <NotFoundText />
+    </main>
   );
 }

@@ -1,43 +1,30 @@
-import Link from 'next/link';
-import { ArrowRight, NotebookPen } from 'lucide-react';
-import site from '@/site.config';
-import { getPosts, readMarkdown } from '@/lib/content';
-import { EmptyState, Markdown, PostList } from '@/components/ui';
+import { defaultLang, languages } from '@/lib/languages';
 
-export default function Home() {
-  const intro = readMarkdown('home.md');
-  const posts = getPosts('notebook').slice(0, 5);
+// "/" has no page of its own: it sends visitors on to their language.
+// The choice made with the flags comes first, then the browser language, then English.
+const codes = JSON.stringify(languages.map((l) => l.code));
+const redirect = `(function(){var c=${codes},l;try{l=localStorage.getItem('lang')}catch(e){}if(c.indexOf(l)<0){l='${defaultLang}';var n=navigator.languages||[navigator.language];for(var i=0;i<n.length;i++){var s=String(n[i]||'').slice(0,2).toLowerCase();if(c.indexOf(s)>-1){l=s;break}}}location.replace('/'+l+'/')})();`;
 
+export const metadata = {
+  alternates: {
+    canonical: `/${defaultLang}/`,
+    languages: Object.fromEntries(languages.map((l) => [l.code, `/${l.code}/`])),
+  },
+};
+
+export default function Root() {
   return (
     <>
-      <h1 className="text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink md:text-[48px]">
-        {site.greeting}
-      </h1>
-      <Markdown html={intro.html} className="mt-6 text-[17px] leading-[1.65]" />
-      <div className="mt-9 flex flex-wrap gap-3">
-        <Link href="/projects/" className="btn-primary">
-          See my projects <ArrowRight className="size-4" />
-        </Link>
-        <Link href="/about/" className="btn-secondary px-5">
-          About me
-        </Link>
-      </div>
-
-      <section className="mt-20">
-        <div className="mb-5 flex items-baseline justify-between">
-          <h2 className="section-title">Notebook</h2>
-          {posts.length > 0 && (
-            <Link href="/notebook/" className="link text-[15px]">
-              All notes →
-            </Link>
-          )}
-        </div>
-        {posts.length > 0 ? (
-          <PostList posts={posts} base="/notebook/" />
-        ) : (
-          <EmptyState icon={NotebookPen} title="No notes yet." />
-        )}
-      </section>
+      <script dangerouslySetInnerHTML={{ __html: redirect }} />
+      <noscript>
+        <nav className="relative z-10 flex min-h-dvh items-center justify-center gap-6 text-[15px]">
+          {languages.map((l) => (
+            <a key={l.code} href={`/${l.code}/`} hrefLang={l.code} className="link">
+              {l.name}
+            </a>
+          ))}
+        </nav>
+      </noscript>
     </>
   );
 }

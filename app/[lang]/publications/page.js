@@ -1,21 +1,26 @@
 import Link from 'next/link';
 import { ArrowUpRight, FlaskConical } from 'lucide-react';
 import { publications } from '@/content/publications';
+import { alternates, localize, t } from '@/lib/i18n';
 import { EmptyState, PageHeader, Sheet } from '@/components/ui';
 
-export const metadata = { title: 'Publications' };
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return { title: t(lang, 'nav.publications'), alternates: alternates(lang, '/publications/') };
+}
 
-export default function Publications() {
+export default async function Publications({ params }) {
+  const { lang } = await params;
   return (
     <>
-      <PageHeader title="Publications" />
+      <PageHeader title={t(lang, 'nav.publications')} />
       {publications.length === 0 ? (
-        <EmptyState icon={FlaskConical} title="No publications yet.">
-          See what I&apos;m working on in{' '}
-          <Link href="/projects/" className="link">
-            Projects
+        <EmptyState lang={lang} icon={FlaskConical} title={t(lang, 'noPublications')}>
+          {t(lang, 'seeWork.before')}
+          <Link href={localize(lang, '/projects/')} className="link">
+            {t(lang, 'nav.projects')}
           </Link>
-          .
+          {t(lang, 'seeWork.after')}
         </EmptyState>
       ) : (
         <Sheet className="px-2 py-2 md:px-3 md:py-3">
@@ -30,7 +35,7 @@ export default function Publications() {
                 </p>
                 {p.href && (
                   <a href={p.href} target="_blank" rel="noopener noreferrer" className="link mt-1.5 inline-flex items-center gap-1 text-[15px]">
-                    Read <ArrowUpRight className="size-3.5" />
+                    {t(lang, 'read')} <ArrowUpRight className="size-3.5" />
                   </a>
                 )}
               </li>

@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react';
 
 // The drawer is rendered into <body> through a portal: the glass header uses
 // backdrop-filter, which would otherwise trap position:fixed children inside it.
-export default function MobileMenu({ children }) {
+export default function MobileMenu({ children, top, openLabel, closeLabel }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
@@ -30,7 +30,7 @@ export default function MobileMenu({ children }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="btn-secondary">
+      <button type="button" onClick={() => setOpen(true)} aria-label={openLabel} aria-expanded={open} className="btn-secondary">
         <Menu className="size-[18px]" strokeWidth={1.75} />
       </button>
 
@@ -54,11 +54,12 @@ export default function MobileMenu({ children }) {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={closeLabel}
                   className="btn-secondary absolute right-3 top-3 z-10"
                 >
                   <X className="size-[18px]" strokeWidth={1.75} />
                 </button>
+                {top}
                 {children}
               </div>
             </aside>

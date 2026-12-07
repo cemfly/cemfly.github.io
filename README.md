@@ -2,24 +2,35 @@
 
 Next.js (static export) + Tailwind CSS, published to GitHub Pages by GitHub Actions on every push to `main`.
 
+## Languages
+
+The site is in Turkish, English and German: `/tr/...`, `/en/...`, `/de/...`.
+The flags in the top-right corner (in the menu on phones) switch between them.
+`/` sends visitors to the language they picked last time, otherwise to their browser language, otherwise English.
+
+Longer pages are one Markdown file per language in `content/tr`, `content/en` and `content/de`.
+Shorter texts sit side by side as `{ en: '...', tr: '...', de: '...' }`, so changing one reminds you of the other two.
+
 ## Edit
 
 | What | File |
 | --- | --- |
 | Name, e-mail, social links, background | `site.config.js` |
+| Greeting, title, menu names, buttons | `content/ui.js` |
 | Background map | `public/medetsiz.svg`, line colour in `--map-ink` (`app/globals.css`) |
-| Home intro | `content/home.md` |
-| About me | `content/about.md` |
-| Hobbies | `content/hobbies.md` |
+| Home intro | `content/<lang>/home.md` |
+| About me | `content/<lang>/about.md` |
+| Hobbies | `content/<lang>/hobbies.md` |
 | Projects | `content/projects.js` |
 | Milestones | `content/milestones.js` |
 | Publications | `content/publications.js` |
-| Notebook / Thoughts posts | `content/notebook/*.md`, `content/thoughts/*.md` |
+| Notebook / Thoughts posts | `content/<lang>/notebook/*.md`, `content/<lang>/thoughts/*.md` |
 | Photo | `public/avatar.jpg` |
 | CV | `public/cv.pdf` (a "CV" button appears automatically) |
 
-**New note:** open `content/notebook/hello-world.md`, write, and delete the `draft: true` line.
-For more notes, copy `content/notebook/_template.md` to a new file; the file name becomes the URL.
+**New note:** open `content/en/notebook/hello-world.md`, write, and delete the `draft: true` line.
+For more notes, copy `content/en/notebook/_template.md` to a new file; the file name becomes the URL.
+A note only shows up in the language folder it's in, so put a copy in `content/tr/notebook` and `content/de/notebook` if you want it in all three.
 
 Instagram and Spotify stay hidden until their `YOUR_...` placeholders in `site.config.js` are replaced with real links.
 

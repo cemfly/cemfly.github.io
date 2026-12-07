@@ -1,6 +1,7 @@
 import site, { socials } from '@/site.config';
+import { t } from '@/lib/i18n';
 
-export default function Footer() {
+export default function Footer({ lang }) {
   return (
     <footer className="mx-auto mt-24 w-full max-w-[720px] px-6 md:px-10">
       <div className="flex flex-col gap-4 border-t border-line py-8 text-[13px] text-faint md:flex-row md:items-center md:justify-between">
@@ -18,7 +19,7 @@ export default function Footer() {
         </ul>
         {site.credit && (
           <a href={site.credit.href} target="_blank" rel="noopener noreferrer" className="italic hover:text-ink">
-            {site.credit.label}
+            {t(lang, 'credit')}
           </a>
         )}
       </div>

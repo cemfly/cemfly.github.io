@@ -28,7 +28,7 @@ const icons = {
 
 const clean = (p) => (p || '/').replace(/\/+$/, '') || '/';
 
-export default function Nav({ items }) {
+export default function Nav({ items, home }) {
   const pathname = clean(usePathname());
 
   return (
@@ -36,7 +36,7 @@ export default function Nav({ items }) {
       <ul className="space-y-0.5">
         {items.map((item) => {
           const href = clean(item.href);
-          const active = href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+          const active = item.href === home ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
           const Icon = icons[item.icon] ?? Sparkles;
           return (
             <li key={item.href}>
