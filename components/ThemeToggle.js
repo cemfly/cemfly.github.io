@@ -13,7 +13,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button type="button" onClick={toggle} aria-label="Toggle dark mode" className="glass-btn">
+    <button type="button" onClick={toggle} aria-label="Toggle dark mode" className="btn-secondary">
       <Moon className="size-[18px] dark:hidden" strokeWidth={1.75} />
       <Sun className="hidden size-[18px] dark:block" strokeWidth={1.75} />
     </button>

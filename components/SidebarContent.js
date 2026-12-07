@@ -41,6 +41,12 @@ export default function SidebarContent() {
           </ul>
         </div>
       )}
+
+      <p className="mt-6 px-3 text-[11px] leading-snug text-faint">
+        Map: Medetsiz, 3524 m
+        <br />
+        Bolkar Mountains · 50 m contours
+      </p>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function Home() {
         <Link href="/projects/" className="btn-primary">
           See my projects <ArrowRight className="size-4" />
         </Link>
-        <Link href="/about/" className="glass-btn px-5">
+        <Link href="/about/" className="btn-secondary px-5">
           About me
         </Link>
       </div>

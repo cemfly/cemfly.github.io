@@ -25,8 +25,7 @@ const site = {
   ],
 
   background: {
-    contours: true, // slowly moving topographic lines
-    orbs: true, // soft moving light behind the glass
+    map: true, // contour map of Medetsiz behind the page (public/medetsiz.svg)
   },
 
   credit: { label: 'Inspired by onur.dev', href: 'https://onur.dev' },

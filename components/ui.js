@@ -10,9 +10,9 @@ export function PageHeader({ title, children }) {
   );
 }
 
-// A glass sheet that keeps long text readable over the moving background.
+// A plain card that keeps long text readable over the map.
 export function Sheet({ children, className = '' }) {
-  return <div className={`glass rounded-[28px] p-6 md:p-8 ${className}`}>{children}</div>;
+  return <div className={`card rounded-[28px] p-6 md:p-8 ${className}`}>{children}</div>;
 }
 
 export function Markdown({ html, className = '' }) {

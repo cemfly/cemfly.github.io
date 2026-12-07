@@ -7,7 +7,7 @@ Next.js (static export) + Tailwind CSS, published to GitHub Pages by GitHub Acti
 | What | File |
 | --- | --- |
 | Name, e-mail, social links, background | `site.config.js` |
-| Background colours (light / dark) | `--contour-*` in `app/globals.css` |
+| Background map | `public/medetsiz.svg`, line colour in `--map-ink` (`app/globals.css`) |
 | Home intro | `content/home.md` |
 | About me | `content/about.md` |
 | Hobbies | `content/hobbies.md` |

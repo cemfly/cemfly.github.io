@@ -17,7 +17,7 @@ export default function TopBar() {
       <div className="fixed right-6 top-5 z-20 hidden items-center gap-2.5 md:flex">
         <ThemeToggle />
         {hasCv && (
-          <a href="/cv.pdf" target="_blank" rel="noopener" className="glass-btn px-4">
+          <a href="/cv.pdf" target="_blank" rel="noopener" className="btn-secondary px-4">
             <FileText className="size-4" strokeWidth={1.75} />
             CV
           </a>
@@ -39,7 +39,7 @@ export default function TopBar() {
         </Link>
         <div className="flex items-center gap-1.5">
           {site.email && (
-            <a href={`mailto:${site.email}`} aria-label="E-mail me" className="glass-btn">
+            <a href={`mailto:${site.email}`} aria-label="E-mail me" className="btn-secondary">
               <Mail className="size-[18px]" strokeWidth={1.75} />
             </a>
           )}

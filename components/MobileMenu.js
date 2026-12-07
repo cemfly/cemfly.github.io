@@ -30,7 +30,7 @@ export default function MobileMenu({ children }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="glass-btn">
+      <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="btn-secondary">
         <Menu className="size-[18px]" strokeWidth={1.75} />
       </button>
 
@@ -55,7 +55,7 @@ export default function MobileMenu({ children }) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="glass-btn absolute right-3 top-3 z-10"
+                  className="btn-secondary absolute right-3 top-3 z-10"
                 >
                   <X className="size-[18px]" strokeWidth={1.75} />
                 </button>

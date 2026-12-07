@@ -11,7 +11,7 @@ export default function Projects() {
       <PageHeader title="Projects" />
       <ul className="grid gap-4">
         {visible.map((p) => (
-          <li key={p.title} className="glass rounded-[26px] p-6">
+          <li key={p.title} className="card rounded-[26px] p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               {p.tag && <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-faint">{p.tag}</p>}
               {p.period && <p className="text-[13px] text-faint">{p.period}</p>}
