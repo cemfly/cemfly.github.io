@@ -37,9 +37,9 @@ export const projects = [
     tag: { en: 'Personal project', tr: 'Kişisel proje', de: 'Eigenes Projekt' },
     period: { en: 'Dec 2026 – present', tr: 'Ara 2026 – devam ediyor', de: 'Dez. 2026 – heute' },
     description: {
-      en: 'Night vision without an image intensifier tube. A Raspberry Pi lines up noisy frames from an F1.2 camera as the head moves, adds them together and shows the result on a small round display in front of the eye. Code, 3D-printed body and measurements are on GitHub.',
+      en: 'Night vision without an image intensifier tube. A Raspberry Pi lines up noisy frames from an F1.2 camera as the head moves, adds them together and shows the result on a small round display in front of the eye. The code, the 3D-printable body and the measurements are on GitHub.',
       tr: 'Görüntü güçlendirici tüpü olmayan bir gece görüş cihazı. Raspberry Pi, F1.2 lensli kameradan gelen gürültülü kareleri kafa dönerken üst üste oturtup topluyor ve gözün önündeki küçük yuvarlak ekranda gösteriyor. Kod, 3D baskı gövde ve ölçümler GitHub’da.',
-      de: 'Nachtsicht ohne Bildverstärkerröhre. Ein Raspberry Pi legt die verrauschten Bilder einer F1.2-Kamera auch bei Kopfbewegung passend übereinander, summiert sie und zeigt das Ergebnis auf einem kleinen runden Display vor dem Auge. Code, 3D-gedrucktes Gehäuse und Messungen liegen auf GitHub.',
+      de: 'Nachtsicht ohne Bildverstärkerröhre. Ein Raspberry Pi legt die verrauschten Bilder einer F1.2-Kamera auch bei Kopfbewegung passend übereinander, summiert sie und zeigt das Ergebnis auf einem kleinen runden Display vor dem Auge. Code, 3D-druckbares Gehäuse und Messungen liegen auf GitHub.',
     },
     links: [{ label: 'GitHub', href: 'https://github.com/cemfly/nvg' }],
     compare: {
