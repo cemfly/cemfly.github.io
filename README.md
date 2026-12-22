@@ -22,6 +22,7 @@ Shorter texts sit side by side as `{ en: '...', tr: '...', de: '...' }`, so chan
 | About me | `content/<lang>/about.md` |
 | Hobbies | `content/<lang>/hobbies.md` |
 | Projects | `content/projects.js` |
+| A project's own page | `content/<lang>/projects/*.md`, pictures in `public/projects/` |
 | Milestones | `content/milestones.js` |
 | Publications | `content/publications.js` |
 | Notebook / Thoughts posts | `content/<lang>/notebook/*.md`, `content/<lang>/thoughts/*.md` |

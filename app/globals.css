@@ -33,6 +33,9 @@
 
   /* background: the Medetsiz map */
   --map-ink: rgba(60, 50, 30, 0.13);
+
+  /* behind product pictures */
+  --plate: #ebe9e3;
 }
 
 /* ---------- Dark: near-black, white text ---------- */
@@ -64,6 +67,8 @@
   --pill-shadow: 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 16px rgba(0, 0, 0, 0.4);
 
   --map-ink: rgba(255, 255, 255, 0.1);
+
+  --plate: #b9b7b1;
 }
 
 @theme inline {
@@ -262,6 +267,99 @@ body {
     font-weight: 600;
     letter-spacing: -0.022em;
     color: var(--ink);
+  }
+
+  /* ---------- Project pictures ----------
+     They are drawn on white; multiplying lets the plate colour show through instead. */
+  .plate {
+    isolation: isolate;
+    background: var(--plate);
+  }
+  .plate img {
+    display: block;
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 14px;
+  }
+  .plates .plate {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .plates figcaption {
+    margin-top: 0.5em;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--faint);
+  }
+
+  /* round like the display on the device */
+  .compare {
+    position: relative;
+    width: min(100%, 440px);
+    margin-inline: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000;
+  }
+  .compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .compare-before {
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  }
+  .compare-line {
+    position: absolute;
+    inset-block: 0;
+    left: var(--x);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    color: #1d1d1f;
+  }
+  .compare-line svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  }
+  .compare input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    appearance: none;
+  }
+  .compare input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 100%;
+  }
+  .compare input::-moz-range-thumb {
+    width: 1px;
+    height: 100%;
+    border: 0;
+  }
+  .compare:has(input:focus-visible) {
+    outline: 3px solid var(--dot-accent);
+    outline-offset: 4px;
   }
 
   /* ---------- Rendered Markdown ---------- */

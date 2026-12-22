@@ -2,6 +2,12 @@
 // Texts can be written as { en, tr, de }, or as one plain string when they don't change.
 // links: [{ label: 'GitHub', href: 'https://github.com/...' }]
 // hidden: true keeps a card in this file without showing it on the site.
+//
+// A project can also have its own page:
+//   slug: 'nvg'      -> /<lang>/projects/nvg/, written in content/<lang>/projects/nvg.md
+//   image            picture on top of the card (16:9, white background)
+//   share            picture shown when the page is shared (1200 x 630 JPG)
+//   compare          two pictures with a sliding line, placed at <!-- compare --> in the .md file
 
 export const projects = [
   {
@@ -18,6 +24,33 @@ export const projects = [
       de: 'Na-, K- und Ca-dotierte CdS-Dünnschichten, per chemischer Badabscheidung hergestellt und mit XRD, UV-Vis und elektrischen Messungen charakterisiert. Dazu habe ich ein Protokoll zur Temperaturregelung des Bads und eine XRD-Auswertung gebaut (Glättung, Korrektur der Probenverschiebung, Signifikanztest der Peaks).',
     },
     links: [],
+  },
+  {
+    slug: 'nvg',
+    image: '/projects/nvg/front.webp',
+    share: '/projects/nvg/share.jpg',
+    title: {
+      en: 'Head-mounted digital night vision',
+      tr: 'Kafaya takılan dijital gece görüş',
+      de: 'Digitales Nachtsichtgerät für den Kopf',
+    },
+    tag: { en: 'Personal project', tr: 'Kişisel proje', de: 'Eigenes Projekt' },
+    period: { en: 'Dec 2026 – present', tr: 'Ara 2026 – devam ediyor', de: 'Dez. 2026 – heute' },
+    description: {
+      en: 'Night vision without an image intensifier tube. A Raspberry Pi lines up noisy frames from an F1.2 camera as the head moves, adds them together and shows the result on a small round display in front of the eye. Code, 3D-printed body and measurements are on GitHub.',
+      tr: 'Görüntü güçlendirici tüpü olmayan bir gece görüş cihazı. Raspberry Pi, F1.2 lensli kameradan gelen gürültülü kareleri kafa dönerken üst üste oturtup topluyor ve gözün önündeki küçük yuvarlak ekranda gösteriyor. Kod, 3D baskı gövde ve ölçümler GitHub’da.',
+      de: 'Nachtsicht ohne Bildverstärkerröhre. Ein Raspberry Pi legt die verrauschten Bilder einer F1.2-Kamera auch bei Kopfbewegung passend übereinander, summiert sie und zeigt das Ergebnis auf einem kleinen runden Display vor dem Auge. Code, 3D-gedrucktes Gehäuse und Messungen liegen auf GitHub.',
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/cemfly/nvg' }],
+    compare: {
+      before: { src: '/projects/nvg/one-frame.webp', label: { en: 'One camera frame', tr: 'Tek kamera karesi', de: 'Ein Kamerabild' } },
+      after: { src: '/projects/nvg/version-06.webp', label: { en: 'Version 0.6', tr: 'Sürüm 0.6', de: 'Version 0.6' } },
+      caption: {
+        en: 'Drag across the picture. The small upright shape at the lower right is a person walking.',
+        tr: 'Görüntünün üstünde sürükle. Sağ alttaki küçük dik şekil yürüyen bir kişi.',
+        de: 'Über das Bild ziehen. Die kleine aufrechte Form unten rechts ist eine gehende Person.',
+      },
+    },
   },
   {
     title: { en: 'Multi-sensor UAV detection', tr: 'Çok sensörlü İHA tespiti', de: 'Multisensor-Drohnenerkennung' },

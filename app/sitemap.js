@@ -1,4 +1,5 @@
 import site, { nav } from '@/site.config';
+import { projects } from '@/content/projects';
 import { getPosts } from '@/lib/content';
 import { languages } from '@/lib/languages';
 
@@ -8,10 +9,11 @@ export default function sitemap() {
   const base = site.url.replace(/\/$/, '');
   const url = (lang, path) => `${base}/${lang}${path}`;
 
+  const paths = [...nav.map((n) => n.href), ...projects.filter((p) => p.slug && !p.hidden).map((p) => `/projects/${p.slug}/`)];
   const pages = languages.flatMap((l) =>
-    nav.map((n) => ({
-      url: url(l.code, n.href),
-      alternates: { languages: Object.fromEntries(languages.map((o) => [o.code, url(o.code, n.href)])) },
+    paths.map((path) => ({
+      url: url(l.code, path),
+      alternates: { languages: Object.fromEntries(languages.map((o) => [o.code, url(o.code, path)])) },
     })),
   );
   const posts = languages.flatMap((l) =>
