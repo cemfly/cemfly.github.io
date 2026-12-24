@@ -1,18 +1,13 @@
-// Everything personal lives in this file. Edit it first.
-// Texts that change with the language (greeting, title, menu names...) are in content/ui.js.
-// Links still containing YOUR_... are hidden on the site and listed as a warning at build time.
+// Links with YOUR_ in them stay hidden.
 
 const site = {
   name: 'Mehmet Cem Asutay',
 
-  // Address of the live site (used for the sitemap and link previews).
-  // Change to 'https://mehmetcemasutay.com' once the domain is connected.
-  url: 'https://cemfly.github.io',
+  url: process.env.SITE_URL || 'https://cemfly.github.io',
 
   email: 'mehmetcemasutay@hotmail.com',
   avatar: '/avatar.jpg',
 
-  // Sidebar "Follow" list, in this order.
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/YOUR_HANDLE' },
     { label: 'Spotify', href: 'https://open.spotify.com/user/YOUR_ID' },
@@ -21,14 +16,13 @@ const site = {
   ],
 
   background: {
-    map: true, // contour map of Medetsiz behind the page (public/medetsiz.svg)
+    map: true,
   },
 
   credit: { href: 'https://onur.dev' },
 };
 
-// Sidebar menu. Remove a line to hide a page from the menu.
-// `key` is the menu name in content/ui.js (nav section).
+// key: the name in content/ui.js
 export const nav = [
   { href: '/', key: 'home', icon: 'home' },
   { href: '/about/', key: 'about', icon: 'user' },

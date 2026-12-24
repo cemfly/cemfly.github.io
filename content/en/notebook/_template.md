@@ -7,5 +7,5 @@ draft: true
 
 Files that start with an underscore (like this one) are ignored.
 
-To publish a post, copy this file to `content/notebook/my-first-post.md` (the file name becomes the URL),
+To publish a post, copy this file to `content/en/notebook/my-first-post.md` (the file name becomes the URL),
 write in **Markdown**, and delete the `draft: true` line.

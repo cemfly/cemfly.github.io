@@ -5,7 +5,7 @@ import { alternates, localize, pick, t } from '@/lib/i18n';
 import { ProjectCard, ProjectView } from '@/components/Project';
 import { PageHeader } from '@/components/ui';
 
-// One route serves both /<lang>/projects/ (the list) and /<lang>/projects/<slug>/.
+// Project list and project pages.
 const PATH = '/projects/';
 const visible = projects.filter((p) => !p.hidden);
 const find = (slug) => (slug.length === 1 ? visible.find((p) => p.slug === slug[0]) : null);

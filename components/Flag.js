@@ -1,7 +1,6 @@
 import { useId } from 'react';
 
-// Small flag icons, drawn as SVG so they look the same everywhere
-// (Windows doesn't show emoji flags).
+// SVG because Windows doesn't show flag emojis.
 export default function Flag({ code, className = '' }) {
   const id = `flag${useId().replace(/[^\w-]/g, '')}`;
   const props = {
@@ -32,7 +31,6 @@ export default function Flag({ code, className = '' }) {
     );
   }
 
-  // United Kingdom
   return (
     <svg viewBox="0 0 60 30" {...props}>
       <clipPath id={`${id}t`}>

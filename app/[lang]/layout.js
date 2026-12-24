@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import site from '@/site.config';
+import Console from '@/components/Console';
 import Footer from '@/components/Footer';
 import Sidebar from '@/components/Sidebar';
 import TopBar from '@/components/TopBar';
@@ -36,6 +37,7 @@ export default async function LangLayout({ children, params }) {
 
   return (
     <div className="relative z-10">
+      <Console lang={lang} email={site.email} />
       <Sidebar lang={lang} />
       <TopBar lang={lang} />
       <div className="flex min-h-dvh flex-col md:pl-[304px]">

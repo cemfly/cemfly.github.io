@@ -5,8 +5,7 @@ import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
-// The drawer is rendered into <body> through a portal: the glass header uses
-// backdrop-filter, which would otherwise trap position:fixed children inside it.
+// Portal, because the header's backdrop-filter traps position: fixed.
 export default function MobileMenu({ children, top, openLabel, closeLabel }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);

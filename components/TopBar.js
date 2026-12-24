@@ -9,10 +9,9 @@ import MobileMenu from './MobileMenu';
 import SidebarContent from './SidebarContent';
 import ThemeToggle from './ThemeToggle';
 
-// The CV button only appears once public/cv.pdf exists.
+// no button until public/cv.pdf exists
 const hasCv = fs.existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
 
-// Desktop: floating controls top-right. Phone: a glass bar across the top.
 export default function TopBar({ lang }) {
   const theme = t(lang, 'a11y.theme');
   const languageLabel = t(lang, 'a11y.language');

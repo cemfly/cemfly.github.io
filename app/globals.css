@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Light: warm off-white, like map paper ---------- */
+/* light */
 :root {
   --page: #f6f5f1;
   --card: #ffffff;
@@ -19,7 +19,7 @@
   --line: rgba(0, 0, 0, 0.08);
   --dot-accent: #0071e3;
 
-  /* liquid glass */
+  /* glass */
   --glass: rgba(255, 255, 255, 0.42);
   --glass-strong: rgba(255, 255, 255, 0.62);
   --glass-rim-1: rgba(255, 255, 255, 0.95);
@@ -31,14 +31,14 @@
   --pill: rgba(255, 255, 255, 0.8);
   --pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(15, 23, 42, 0.08);
 
-  /* background: the Medetsiz map */
+  /* map lines */
   --map-ink: rgba(60, 50, 30, 0.13);
 
-  /* behind product pictures */
+  /* behind project pictures */
   --plate: #ebe9e3;
 }
 
-/* ---------- Dark: near-black, white text ---------- */
+/* dark */
 .dark {
   --page: #0a0a0a;
   --card: #141415;
@@ -85,7 +85,7 @@
   --color-btn-ink: var(--btn-ink);
   --color-line: var(--line);
   --color-dot-accent: var(--dot-accent);
-  /* SF Pro on Apple devices; Inter (the closest open font) everywhere else */
+  /* SF Pro on Apple, Inter elsewhere */
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 }
@@ -107,17 +107,14 @@ body {
   background: rgb(255 255 255 / 0.25);
 }
 
-/* ---------- Background map ----------
-   public/medetsiz.svg is drawn from real elevation data. It's used as a mask so the
-   lines take the colour of --map-ink; 70% 45% is where the summit sits in the file,
-   so the peak stays in the same spot on every screen size. */
+/* used as a mask so the lines take --map-ink; the summit is at 70% 45% */
 .map {
   background-color: var(--map-ink);
   -webkit-mask: url('/medetsiz.svg') 70% 45% / cover no-repeat;
   mask: url('/medetsiz.svg') 70% 45% / cover no-repeat;
 }
 
-/* the sidebar can still scroll on short screens, just without the bar */
+/* scrolls, but without the bar */
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -126,7 +123,7 @@ body {
 }
 
 @layer components {
-  /* ---------- Liquid glass ---------- */
+  /* only for the sidebar and the phone header */
   .glass {
     position: relative;
     isolation: isolate;
@@ -135,7 +132,6 @@ body {
     backdrop-filter: blur(28px) saturate(175%);
     box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 0.5px var(--glass-edge), var(--glass-shadow);
   }
-  /* specular sheen */
   .glass::before {
     content: '';
     position: absolute;
@@ -152,7 +148,7 @@ body {
       rgba(255, 255, 255, 0.14) 100%
     );
   }
-  /* luminous rim, brightest top-left like light hitting the edge */
+  /* bright edge */
   .glass::after {
     content: '';
     position: absolute;
@@ -172,7 +168,6 @@ body {
     mask-composite: exclude;
   }
 
-  /* plain cards: the glass is kept for the sidebar and the phone header only */
   .card {
     background: var(--card);
     box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -220,7 +215,6 @@ body {
     transform: scale(0.97);
   }
 
-  /* sidebar rows */
   .nav-item {
     display: flex;
     align-items: center;
@@ -269,8 +263,7 @@ body {
     color: var(--ink);
   }
 
-  /* ---------- Project pictures ----------
-     They are drawn on white; multiplying lets the plate colour show through instead. */
+  /* project pictures have a white background, multiply hides it */
   .plate {
     isolation: isolate;
     background: var(--plate);
@@ -290,7 +283,7 @@ body {
     overflow: hidden;
   }
   .plates img {
-    aspect-ratio: auto 1; /* holds the place until the picture arrives */
+    aspect-ratio: auto 1; /* no jump while loading */
   }
   .plates figcaption {
     margin-top: 0.5em;
@@ -299,7 +292,7 @@ body {
     color: var(--faint);
   }
 
-  /* round like the display on the device */
+  /* before/after slider, round like the real display */
   .compare {
     position: relative;
     width: min(100%, 440px);
@@ -365,7 +358,7 @@ body {
     outline-offset: 4px;
   }
 
-  /* ---------- Rendered Markdown ---------- */
+  /* markdown */
   .md {
     font-size: 16px;
     line-height: 1.65;

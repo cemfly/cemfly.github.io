@@ -1,6 +1,3 @@
----
-# The "Hobbies" page. Plain Markdown.
----
 ## Robots and hardware
 
 Robot arms, sensor rigs, and small embedded boards. I've been building and upgrading FDM 3D printers for over five years, and most of my side projects start in SolidWorks or OpenSCAD.

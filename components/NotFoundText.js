@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { defaultLang, isLang, t } from '@/lib/i18n';
 
-// Language from the address (/tr/...), then the saved choice, then the browser.
+// address, saved language, browser language
 function guessLang() {
   const fromPath = window.location.pathname.split('/')[1];
   if (isLang(fromPath)) return fromPath;

@@ -1,4 +1,4 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Every push to main goes to GitHub Pages, and to my server once VPS_HOST is set.
 name: Deploy
 
 on:
@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
@@ -39,3 +41,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  server:
+    needs: build
+    if: vars.VPS_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+      - name: Upload
+        env:
+          HOST: ${{ vars.VPS_HOST }}
+          PORT: ${{ vars.VPS_PORT || 22 }}
+          HOST_KEY: ${{ vars.VPS_HOST_KEY }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p site ~/.ssh
+          tar -xf artifact.tar -C site
+          echo "$KEY" > ~/.ssh/site
+          chmod 600 ~/.ssh/site
+          echo "vps $HOST_KEY" > ~/.ssh/known_hosts
+          rsync -rpzc --delay-updates --delete-after \
+            -e "ssh -p $PORT -i $HOME/.ssh/site -o HostKeyAlias=vps" \
+            site/ "deploy@$HOST:/"

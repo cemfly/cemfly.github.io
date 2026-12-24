@@ -13,7 +13,6 @@ function ExternalLinks({ links, lang }) {
   ));
 }
 
-// A project on the Projects page. With a `slug` its title and picture lead to its own page.
 export function ProjectCard({ lang, project: p, href }) {
   const title = pick(p.title, lang);
   return (
@@ -53,7 +52,7 @@ export function ProjectCard({ lang, project: p, href }) {
   );
 }
 
-// The page of one project. `<!-- compare -->` in its Markdown file is where the comparison picture goes.
+// The slider goes where <!-- compare --> is in the .md file.
 export function ProjectView({ lang, project: p, page, backHref }) {
   const [before, after] = page.html.split('<!-- compare -->');
   return (

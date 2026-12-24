@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 
-// Two pictures of the same moment in one circle; drag (or use the arrow keys) to move the line between them.
 export default function Compare({ before, after, caption }) {
   const [x, setX] = useState(50);
   return (

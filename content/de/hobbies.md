@@ -1,6 +1,3 @@
----
-# Die Seite "Hobbys". Einfaches Markdown.
----
 ## Roboter und Hardware
 
 Roboterarme, Sensoraufbauten und kleine Embedded-Boards. Seit über fünf Jahren baue und verbessere ich FDM-3D-Drucker, und die meisten meiner Nebenprojekte beginnen in SolidWorks oder OpenSCAD.

@@ -1,7 +1,3 @@
----
-# Die Seite "Über mich". Einfaches Markdown.
----
-
 Ich studiere im dritten Jahr Materialwissenschaft und Werkstofftechnik an der Adana Alparslan Türkeş Universität für Wissenschaft und Technologie (ATÜ). Meine Forschung dreht sich um CdS-Dünnschichten für selbstversorgte Photodetektoren. Mein Ziel ist es, Werkstoffcharakterisierung mit eingebetteten Systemen, maschinellem Sehen und Rapid Prototyping zu durchgängigen technischen Lösungen zu verbinden.
 
 ## Ausbildung

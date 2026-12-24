@@ -1,3 +1,3 @@
-Adana'daki [ATÜ](https://www.atu.edu.tr/)'de Malzeme Bilimi ve Mühendisliği 3. sınıf öğrencisiyim. Laboratuvarda kendinden beslemeli fotodedektörler için katkılı CdS ince filmler üzerinde çalıştıktan sonra, şimdi atıklardan elde edilen manyetit ve karbon esaslı X-bant radar/EMI soğurucular üzerine bir TÜBİTAK 2209-A araştırma projesi yürütüyorum.
+Adana'da, [ATÜ](https://www.atu.edu.tr/)'de Malzeme Bilimi ve Mühendisliği okuyorum, 3. sınıftayım. Laboratuvarda kendinden beslemeli fotodedektörler için katkılı CdS ince filmlerle uğraştım. Şimdi TÜBİTAK 2209-A projemde, atıktan elde edilen manyetit ve karbonla X-bant radar/EMI soğurucular üzerine çalışıyorum.
 
-Laboratuvar dışında 3D yazıcımla çoğunlukla robotik üzerine kendi projelerimi yapıyorum, [Quantis](https://thequantis.com/site/) altında yazılım geliştirmeye çalışıyorum ve dağlara tırmanıyorum.
+Laboratuvardan çıkınca 3D yazıcının başına geçiyorum, çoğunlukla robotik bir şeyler yapıyorum. Bir yandan [Quantis](https://thequantis.com/site/) adıyla yazılım geliştirmeye çalışıyorum, bir yandan da dağlara çıkıyorum.

@@ -7,4 +7,4 @@ draft: true
 
 Files that start with an underscore (like this one) are ignored.
 
-Copy this file to `content/thoughts/some-name.md`, write, and delete the `draft: true` line.
+Copy this file to `content/en/thoughts/some-name.md`, write, and delete the `draft: true` line.

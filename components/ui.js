@@ -11,7 +11,6 @@ export function PageHeader({ title, children }) {
   );
 }
 
-// A plain card that keeps long text readable over the map.
 export function Sheet({ children, className = '' }) {
   return <div className={`card rounded-[28px] p-6 md:p-8 ${className}`}>{children}</div>;
 }
@@ -20,7 +19,7 @@ export function Markdown({ html, className = '' }) {
   return <div className={`md ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-// Shown while a section has no content yet. Disappears on its own once there is some.
+// for sections with nothing in them yet
 export function EmptyState({ lang, icon: Icon, title, children }) {
   return (
     <Sheet className="flex flex-col items-center py-12 text-center md:py-14">

@@ -4,8 +4,7 @@ import { getPosts } from '@/lib/content';
 import { alternates, localize, t } from '@/lib/i18n';
 import { EmptyState, PageHeader, PostList, PostView } from '@/components/ui';
 
-// One route serves both /<lang>/notebook/ (the list) and /<lang>/notebook/<post>/.
-// This keeps the static export working while there are no posts yet.
+// The list and the notes share one route, otherwise the export fails while there are no notes.
 const COLLECTION = 'notebook';
 const PATH = `/${COLLECTION}/`;
 

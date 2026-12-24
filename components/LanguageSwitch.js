@@ -6,15 +6,14 @@ import { usePathname } from 'next/navigation';
 import { languages, stripLang } from '@/lib/languages';
 import Flag from './Flag';
 
-// Three flags with the language name under each. Clicking one opens the same page in that language.
 export default function LanguageSwitch({ lang, label, className = '' }) {
-  // the head script sets this on a full page load; keep it right after switching in place too
+  // the script in app/layout.js only runs on a full load
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   let rest = stripLang(usePathname() || '/');
-  // a single note may not exist in the other language, so go to the list instead
+  // a note may not exist in the other language, go to the list
   rest = rest.replace(/^\/(notebook|thoughts)\/[^/]+\/$/, '/$1/');
 
   const remember = (code) => {

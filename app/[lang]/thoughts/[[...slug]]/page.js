@@ -4,7 +4,7 @@ import { getPosts } from '@/lib/content';
 import { alternates, localize, t } from '@/lib/i18n';
 import { EmptyState, PageHeader, PostList, PostView } from '@/components/ui';
 
-// One route serves both /<lang>/thoughts/ (the list) and /<lang>/thoughts/<post>/.
+// Same setup as the notebook.
 const COLLECTION = 'thoughts';
 const PATH = `/${COLLECTION}/`;
 
